@@ -3,185 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghostpay.work Store</title>
+    <title>Ghostpay.work Store | MC Ranks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            border-radius: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
-            background-color: #0b0f19;
-            color: #fff;
-            padding: 20px;
+            background-color: #121212;
+            background-image:
+                linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+            color: #f4f4f5;
+            padding: 0 20px 40px;
             text-align: center;
+            image-rendering: pixelated;
+        }
+        .grass-bar {
+            height: 18px;
+            margin: 0 -20px 28px;
+            background: #55aa33;
+            border-bottom: 6px solid #3b2616;
+            box-shadow: inset 0 4px 0 #7fd14b;
+        }
+        .pixel-font {
+            font-family: 'Press Start 2P', 'Segoe UI', monospace;
         }
         header {
-            margin: 30px 0 20px;
+            margin: 18px auto 28px;
+            max-width: 780px;
+            background: rgba(24, 24, 27, 0.94);
+            border: 4px solid #000;
+            box-shadow: inset 0 0 0 3px #52525b, 0 6px 0 #09090b;
+            padding: 24px 18px;
         }
         h1 {
-            color: #00d2ff;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            color: #55ffff;
+            font-size: 1.65rem;
+            line-height: 1.6;
+            text-shadow: 3px 3px 0 #000;
+            margin-bottom: 12px;
         }
         p.subtitle {
-            color: #94a3b8;
-            font-size: 1.1rem;
-            margin-bottom: 30px;
+            color: #e4e4e7;
+            font-size: 1.05rem;
+            text-shadow: 2px 2px 0 #000;
         }
         .player-box {
-            background: #1e293b;
+            background: #27272a;
             padding: 20px;
-            border-radius: 12px;
-            max-width: 450px;
-            margin: 0 auto 40px;
-            border: 1px solid #334155;
+            max-width: 470px;
+            margin: 0 auto 36px;
+            border: 4px solid #000;
+            box-shadow: inset 0 0 0 3px #52525b, 0 6px 0 #09090b;
         }
         .player-box label {
             display: block;
-            margin-bottom: 8px;
-            color: #38bdf8;
+            margin-bottom: 10px;
+            color: #ffaa00;
             font-weight: bold;
+            text-shadow: 2px 2px 0 #000;
         }
         .player-box input {
             width: 100%;
             padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background: #0f172a;
+            border: 3px solid #000;
+            box-shadow: inset 0 3px 0 #09090b;
+            background: #141416;
             color: #fff;
             font-size: 1rem;
             text-align: center;
+            outline: none;
+        }
+        .player-box input:focus {
+            border-color: #55ffff;
         }
         .pricing-container {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 20px;
-            max-width: 1200px;
+            gap: 22px;
+            max-width: 1220px;
             margin: 0 auto;
         }
         .card {
-            background: #131c31;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            width: 260px;
-            padding: 25px 20px;
+            background: #1e1f24;
+            border: 4px solid #000;
+            box-shadow: inset 0 0 0 3px #3f3f46, 0 6px 0 #09090b;
+            width: 268px;
+            padding: 24px 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.15s;
         }
         .card:hover {
-            transform: translateY(-5px);
-            border-color: #00d2ff;
+            transform: translateY(-4px);
         }
         .card.featured {
-            border: 2px solid #00d2ff;
-            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+            border: 4px solid #000;
+            box-shadow: inset 0 0 0 3px #55ffff, 0 0 0 2px #22d3ee, 0 8px 0 #09090b;
+        }
+        .card.gold-card {
+            box-shadow: inset 0 0 0 3px #ffaa00, 0 6px 0 #09090b;
         }
         .card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 0 #000;
         }
+        .card.featured h3 { color: #55ffff; }
+        .card.gold-card h3 { color: #ffaa00; }
+        .card:nth-child(3) h3 { color: #d4d4d8; }
+        .card:nth-child(4) h3 { color: #b47b44; }
         .price {
-            font-size: 1.8rem;
-            color: #38bdf8;
+            font-size: 1.05rem;
+            color: #55ff55;
             font-weight: bold;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            padding: 8px;
+            background: #121316;
+            border: 2px solid #000;
+            text-shadow: 2px 2px 0 #000;
         }
         .features {
             list-style: none;
             text-align: right;
-            margin-bottom: 25px;
-            font-size: 0.9rem;
-            color: #cbd5e1;
+            margin-bottom: 22px;
+            font-size: 0.92rem;
+            color: #e4e4e7;
         }
         .features li {
             margin-bottom: 10px;
+            padding-right: 4px;
+            text-shadow: 1px 1px 0 #000;
         }
         .btn {
-            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
-            color: white;
-            border: none;
+            background: #3c8527;
+            color: #fff;
+            border: 3px solid #000;
+            box-shadow: inset 0 3px 0 #7fd14b, inset 0 -3px 0 #235316, 0 4px 0 #09090b;
             padding: 12px;
-            border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: bold;
             cursor: pointer;
-            transition: opacity 0.2s;
             text-decoration: none;
             display: inline-block;
+            text-shadow: 2px 2px 0 #000;
         }
-        .btn:hover {
-            opacity: 0.9;
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: inset 0 2px 0 #235316, 0 1px 0 #09090b;
         }
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0, 0, 0, 0.85);
             justify-content: center;
             align-items: center;
             z-index: 1000;
         }
         .modal-content {
-            background: #1e293b;
-            padding: 25px;
-            border-radius: 16px;
-            max-width: 440px;
-            width: 90%;
-            border: 1px solid #475569;
+            background: #27272a;
+            padding: 24px;
+            max-width: 450px;
+            width: 92%;
+            border: 4px solid #000;
+            box-shadow: inset 0 0 0 3px #71717a, 0 8px 0 #09090b;
             text-align: right;
         }
         .modal-content h3 {
-            color: #00d2ff;
-            margin-bottom: 12px;
+            color: #55ffff;
+            margin-bottom: 14px;
             text-align: center;
+            font-size: 0.95rem;
+            text-shadow: 2px 2px 0 #000;
         }
         .modal-content p {
             margin-bottom: 8px;
-            font-size: 0.9rem;
-            color: #e2e8f0;
+            font-size: 0.92rem;
+            color: #f4f4f5;
+            text-shadow: 1px 1px 0 #000;
         }
         .invoice-meta {
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 8px;
+            background: #141416;
+            border: 3px solid #000;
             padding: 10px 12px;
             margin-bottom: 12px;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
         }
         .pay-box {
-            background: #0f172a;
-            padding: 8px 12px;
-            border-radius: 6px;
+            background: #141416;
+            padding: 9px 12px;
             text-align: center;
-            font-size: 1rem;
-            color: #00d2ff;
+            font-size: 0.98rem;
+            color: #55ffff;
             font-weight: bold;
-            margin-bottom: 8px;
-            border: 1px solid #334155;
+            margin-bottom: 10px;
+            border: 3px solid #000;
             direction: ltr;
+            text-shadow: 1px 1px 0 #000;
         }
         .email-btn {
-            background: linear-gradient(135deg, #10b981, #059669);
+            background: #2563eb;
+            box-shadow: inset 0 3px 0 #60a5fa, inset 0 -3px 0 #1d4ed8, 0 4px 0 #09090b;
             width: 100%;
             text-align: center;
             margin-top: 10px;
         }
         .close-btn {
-            background: #ef4444;
+            background: #b91c1c;
+            box-shadow: inset 0 3px 0 #f87171, inset 0 -3px 0 #7f1d1d, 0 4px 0 #09090b;
             margin-top: 8px;
             width: 100%;
         }
     </style>
 </head>
 <body>
+    <div class="grass-bar"></div>
 
     <header>
-        <h1>Ghostpay.work Store</h1>
+        <h1 class="pixel-font">Ghostpay.work Store</h1>
         <p class="subtitle">اختر رتبتك وارتفع إلى قمة الإمبراطورية</p>
     </header>
 
@@ -194,8 +247,8 @@
         <!-- Diamond -->
         <div class="card featured">
             <div>
-                <h3>Diamond</h3>
-                <div class="price">60$ / دائمة</div>
+                <h3 class="pixel-font">Diamond</h3>
+                <div class="price pixel-font">60$ / دائمة</div>
                 <ul class="features">
                     <li>✓ جميع الصلاحيات السابقة</li>
                     <li>✓ ميزة الطيران في السيرفر (/fly)</li>
@@ -207,14 +260,14 @@
                     <li>✓ لون اسم مميز بالتشات</li>
                 </ul>
             </div>
-            <button class="btn" onclick="openCheckout('Diamond', '60$')">شراء الرتبة</button>
+            <button class="btn pixel-font" onclick="openCheckout('Diamond', '60$')">شراء الرتبة</button>
         </div>
 
         <!-- Gold -->
-        <div class="card">
+        <div class="card gold-card">
             <div>
-                <h3>Gold</h3>
-                <div class="price">30$ / شهرياً</div>
+                <h3 class="pixel-font">Gold</h3>
+                <div class="price pixel-font">30$ / شهرياً</div>
                 <ul class="features">
                     <li>✓ جميع مميزات Iron</li>
                     <li>✓ دخول المخبأ والمكتبة بدون شروط</li>
@@ -222,46 +275,46 @@
                     <li>✓ لون اسم مميز بالتشات</li>
                 </ul>
             </div>
-            <button class="btn" onclick="openCheckout('Gold', '30$')">شراء الرتبة</button>
+            <button class="btn pixel-font" onclick="openCheckout('Gold', '30$')">شراء الرتبة</button>
         </div>
 
         <!-- Iron -->
         <div class="card">
             <div>
-                <h3>Iron</h3>
-                <div class="price">15$ / شهرياً</div>
+                <h3 class="pixel-font">Iron</h3>
+                <div class="price pixel-font">15$ / شهرياً</div>
                 <ul class="features">
                     <li>✓ جميع مميزات Wood</li>
                     <li>✓ أمر /kit iron المطور</li>
                     <li>✓ صندوق أمتعة شخصي (Ender Chest)</li>
                 </ul>
             </div>
-            <button class="btn" onclick="openCheckout('Iron', '15$')">شراء الرتبة</button>
+            <button class="btn pixel-font" onclick="openCheckout('Iron', '15$')">شراء الرتبة</button>
         </div>
 
         <!-- Wood -->
         <div class="card">
             <div>
-                <h3>Wood</h3>
-                <div class="price">5$ / شهرياً</div>
+                <h3 class="pixel-font">Wood</h3>
+                <div class="price pixel-font">5$ / شهرياً</div>
                 <ul class="features">
                     <li>✓ بادج رتبة بالتشات</li>
                     <li>✓ أمر /kit wood الأساسي</li>
                 </ul>
             </div>
-            <button class="btn" onclick="openCheckout('Wood', '5$')">شراء الرتبة</button>
+            <button class="btn pixel-font" onclick="openCheckout('Wood', '5$')">شراء الرتبة</button>
         </div>
     </div>
 
     <!-- نافذة الفاتورة والدفع -->
     <div class="modal" id="payModal">
         <div class="modal-content">
-            <h3>فاتورة وتعليمات الدفع</h3>
+            <h3 class="pixel-font">فاتورة وتعليمات الدفع</h3>
             <div class="invoice-meta">
-                <p><b>رقم الفاتورة:</b> <span id="displayOrderId" style="color: #fbbf24;"></span></p>
-                <p><b>التاريخ:</b> <span id="displayDate" style="color: #cbd5e1;"></span></p>
-                <p><b>اسم اللاعب:</b> <span id="displayPlayer" style="color: #38bdf8;"></span></p>
-                <p><b>الرتبة:</b> <span id="displayRank" style="color: #38bdf8;"></span> (<span id="displayPrice"></span>)</p>
+                <p><b>رقم الفاتورة:</b> <span id="displayOrderId" style="color: #ffaa00;"></span></p>
+                <p><b>التاريخ:</b> <span id="displayDate" style="color: #e4e4e7;"></span></p>
+                <p><b>اسم اللاعب:</b> <span id="displayPlayer" style="color: #55ffff;"></span></p>
+                <p><b>الرتبة:</b> <span id="displayRank" style="color: #55ffff;"></span> (<span id="displayPrice"></span>)</p>
             </div>
 
             <p><b>1. تحويل المبلغ عبر STC Pay:</b></p>
