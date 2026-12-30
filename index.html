@@ -30,7 +30,6 @@
             font-size: 1.1rem;
             margin-bottom: 30px;
         }
-        /* صندوق إدخال اسم اللاعب */
         .player-box {
             background: #1e293b;
             padding: 20px;
@@ -55,7 +54,6 @@
             font-size: 1rem;
             text-align: center;
         }
-        /* حاوية البطاقات */
         .pricing-container {
             display: flex;
             flex-wrap: wrap;
@@ -119,7 +117,6 @@
         .btn:hover {
             opacity: 0.9;
         }
-        /* نافذة الدفع المنبثقة (Modal) */
         .modal {
             display: none;
             position: fixed;
@@ -148,6 +145,14 @@
             font-size: 0.9rem;
             color: #e2e8f0;
         }
+        .invoice-meta {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
         .pay-box {
             background: #0f172a;
             padding: 8px 12px;
@@ -158,6 +163,7 @@
             font-weight: bold;
             margin-bottom: 8px;
             border: 1px solid #334155;
+            direction: ltr;
         }
         .email-btn {
             background: linear-gradient(135deg, #10b981, #059669);
@@ -179,13 +185,11 @@
         <p class="subtitle">اختر رتبتك وارتفع إلى قمة الإمبراطورية</p>
     </header>
 
-    <!-- حقل اسم اللاعب -->
     <div class="player-box">
         <label for="playerName">اكتب اسمك في السيرفر (Minecraft Username):</label>
         <input type="text" id="playerName" placeholder="مثال: KingofMachineError" required>
     </div>
 
-    <!-- خطة الرتب -->
     <div class="pricing-container">
         <!-- Diamond -->
         <div class="card featured">
@@ -194,9 +198,11 @@
                 <div class="price">60$ / دائمة</div>
                 <ul class="features">
                     <li>✓ جميع الصلاحيات السابقة</li>
+                    <li>✓ ميزة الطيران في السيرفر (/fly)</li>
+                    <li>✓ أولوية دخول السيرفر عند الامتلاء</li>
+                    <li>✓ دخول المخبأ والمكتبة بدون شروط</li>
                     <li>✓ صندوق أمتعة شخصي إضافي</li>
                     <li>✓ أدوات وأسلحة Diamond مخصصة</li>
-                    <li>✓ أولوية دخول السيرفر عند الامتلاء</li>
                     <li>✓ دعم فني خاص ومباشر</li>
                     <li>✓ لون اسم مميز بالتشات</li>
                 </ul>
@@ -211,6 +217,7 @@
                 <div class="price">30$ / شهرياً</div>
                 <ul class="features">
                     <li>✓ جميع مميزات Iron</li>
+                    <li>✓ دخول المخبأ والمكتبة بدون شروط</li>
                     <li>✓ أمر /kit gold الفاخر</li>
                     <li>✓ لون اسم مميز بالتشات</li>
                 </ul>
@@ -246,28 +253,36 @@
         </div>
     </div>
 
-    <!-- نافذة الدفع -->
+    <!-- نافذة الفاتورة والدفع -->
     <div class="modal" id="payModal">
         <div class="modal-content">
-            <h3>تعليمات الدفع والتحويل</h3>
-            <p><b>اسم اللاعب:</b> <span id="displayPlayer" style="color: #38bdf8;"></span></p>
-            <p><b>الرتبة:</b> <span id="displayRank" style="color: #38bdf8;"></span> (<span id="displayPrice"></span>)</p>
-            <hr style="border: 0; border-top: 1px solid #475569; margin: 10px 0;">
-            
+            <h3>فاتورة وتعليمات الدفع</h3>
+            <div class="invoice-meta">
+                <p><b>رقم الفاتورة:</b> <span id="displayOrderId" style="color: #fbbf24;"></span></p>
+                <p><b>التاريخ:</b> <span id="displayDate" style="color: #cbd5e1;"></span></p>
+                <p><b>اسم اللاعب:</b> <span id="displayPlayer" style="color: #38bdf8;"></span></p>
+                <p><b>الرتبة:</b> <span id="displayRank" style="color: #38bdf8;"></span> (<span id="displayPrice"></span>)</p>
+            </div>
+
             <p><b>1. تحويل المبلغ عبر STC Pay:</b></p>
-            <div class="pay-box">STC Pay: 0545368515</div>
+            <div class="pay-box">0545368515</div>
 
             <p><b>2. أو تحويل المبلغ عبر Urpay:</b></p>
-            <div class="pay-box">Urpay:SA9380204992168222121011</div>
+            <div class="pay-box">SA9380204992168222121011</div>
 
-            <p><b>3. بعد التحويل، اضغط الزر لإرسال الإيصال (وأرفق صورة التحويل بالإيميل):</b></p>
+            <p><b>3. بعد التحويل، اضغط الزر لإرسال الإيصال (وأرفق صورة التحويل):</b></p>
             <a href="#" id="emailBtn" class="btn email-btn" target="_blank">✉️ إرسال الإيصال عبر الإيميل</a>
-            
+
             <button class="btn close-btn" onclick="closeCheckout()">إغلاق</button>
         </div>
     </div>
 
     <script>
+        function generateOrderId() {
+            const rand = Math.floor(100000 + Math.random() * 900000);
+            return `GP-${rand}`;
+        }
+
         function openCheckout(rank, price) {
             const playerName = document.getElementById('playerName').value.trim();
             if (!playerName) {
@@ -275,17 +290,33 @@
                 document.getElementById('playerName').focus();
                 return;
             }
+            if (/\s/.test(playerName)) {
+                alert('اسم اللاعب في ماينكرافت لا يجب أن يحتوي على مسافات!');
+                document.getElementById('playerName').focus();
+                return;
+            }
+
+            const orderId = generateOrderId();
+            const today = new Date().toLocaleDateString('ar-SA');
+
+            document.getElementById('displayOrderId').innerText = orderId;
+            document.getElementById('displayDate').innerText = today;
             document.getElementById('displayPlayer').innerText = playerName;
             document.getElementById('displayRank').innerText = rank;
             document.getElementById('displayPrice').innerText = price;
-            
-            // إعداد رابط الإيميل التلقائي
-            const myEmail = "-KingofMachineError@proton.me"; // <-- استبدل هذا بإيميلك الحقيقي لاستقبال الإيصالات
-            const subject = encodeURIComponent(`إيصال دفع رتبة ${rank} - اللاعب: ${playerName}`);
-            const body = encodeURIComponent(`مرحباً,\n\nقمت بتحويل مبلغ ${price} لشراء رتبة ${rank}.\nاسم اللاعب في السيرفر: ${playerName}\n\n[يرجى إرفاق صورة إيصال التحويل هنا قبل الإرسال]`);
-            
+
+            const myEmail = "KingofMachineError@proton.me";
+            const subject = encodeURIComponent(`[${orderId}] إيصال دفع رتبة ${rank} - اللاعب: ${playerName}`);
+            const body = encodeURIComponent(
+                `مرحباً،\n\n` +
+                `رقم الفاتورة: ${orderId}\n` +
+                `التاريخ: ${today}\n` +
+                `الرتبة المطلوبة: ${rank} (${price})\n` +
+                `اسم اللاعب في السيرفر: ${playerName}\n\n` +
+                `[يرجى إرفاق صورة إيصال التحويل هنا قبل الإرسال]`
+            );
+
             document.getElementById('emailBtn').href = `mailto:${myEmail}?subject=${subject}&body=${body}`;
-            
             document.getElementById('payModal').style.display = 'flex';
         }
 
